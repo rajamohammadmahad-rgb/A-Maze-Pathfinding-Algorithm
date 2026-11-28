@@ -41,6 +41,8 @@ def astar(m):
                     f_score[childCell] = temp_f_score
                     open.put((temp_f_score, h(childCell,(1,1)),childCell))
                     apath[childCell]=currCell
+    else:
+        return None
     fwdpath = {}
     cell=(1,1)
     while cell!=start:
@@ -49,12 +51,15 @@ def astar(m):
 
     return fwdpath
 if __name__ == '__main__':
-    m = maze(5,5)
+    m = maze(10,10)
 
     m.CreateMaze()
     path = astar(m)
 
-    a = agent(m,footprints=True)
-    m.tracePath({a:path})
-    l = textLabel(m,"A Star Path Length",len(path)+1)
-    m.run() 
+    if path is not None:
+        a = agent(m,footprints=True)
+        m.tracePath({a:path})
+        l = textLabel(m,"A Star Path Length",len(path)+1)
+    else:
+        print("No path exists!")
+    m.run()
